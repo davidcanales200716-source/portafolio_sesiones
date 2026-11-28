@@ -1,25 +1,14 @@
-interface PruebaSaludo {
-    nombre: string;
-    apellido?: string;
-}
-
-function generarSaludoEstudiante(nombreEstudiante: string, apellidoEstudiante?: string): string {
-    const nombreLimpio: string = nombreEstudiante.trim();
-    const apellidoLimpio: string | undefined = apellidoEstudiante?.trim();
-
-    if (apellidoLimpio && apellidoLimpio.length > 0) {
-        return `Bienvenido/a a la plataforma académica, ${nombreLimpio} ${apellidoLimpio}.`;
+// Funcion con parametro opcional: saludo para estudiantes
+function saludarEstudiante(nombre: string, apellido?: string): string {
+    if (apellido && apellido.trim() !== "") {
+        return `Hola, ${nombre.trim()} ${apellido.trim()}. Bienvenido/a a la plataforma academica.`;
     }
-
-    return `Bienvenido/a a la plataforma académica, ${nombreLimpio}.`;
+    return `Hola, ${nombre.trim()}. Bienvenido/a a la plataforma academica.`;
 }
 
-const casosPrueba: PruebaSaludo[] = [
-    { nombre: "María", apellido: "Portillo" },
-    { nombre: "Kevin" }
-];
+// Pruebas: con apellido y solo con nombre
+const saludoConApellido: string = saludarEstudiante("Carlos", "Mejia");
+const saludoSoloNombre: string = saludarEstudiante("Valeria");
 
-for (const caso of casosPrueba) {
-    const mensajeSaludo: string = generarSaludoEstudiante(caso.nombre, caso.apellido);
-    console.log(mensajeSaludo);
-}
+console.log(saludoConApellido);
+console.log(saludoSoloNombre);

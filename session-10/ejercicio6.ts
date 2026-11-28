@@ -1,76 +1,67 @@
-// 1. Mostrar el encabezado del sistema (sin retorno)
-function mostrarEncabezadoSistema(): void {
+// 1. Mostrar el encabezado del sistema
+function mostrarEncabezado(): void {
     console.log("========================================");
     console.log("     SISTEMA DE REGISTRO DE VENTAS      ");
     console.log("========================================");
 }
 
-// 2. Validar o convertir el precio ingresado
-function validarYConvertirPrecio(precioIngresado: string): number {
-    const precioNumerico: number = parseFloat(precioIngresado);
-    if (isNaN(precioNumerico) || precioNumerico <= 0) {
+// 2. Convertir y validar el precio ingresado
+function convertirPrecio(precioTexto: string): number {
+    const precio: number = Number(precioTexto);
+    if (isNaN(precio) || precio <= 0) {
         return 0;
     }
-    return precioNumerico;
+    return precio;
 }
 
-// 3. Clasificar el tipo de cliente según su código o categoría
-function clasificarTipoCliente(codigoCategoria: string): string {
-    const codigoNormalizado: string = codigoCategoria.trim().toUpperCase();
-    if (codigoNormalizado === "VIP") {
-        return "Cliente Frecuente (15% de descuento)";
-    } else if (codigoNormalizado === "EST") {
-        return "Estudiante Universitario (10% de descuento)";
+// 3. Clasificar el tipo de cliente
+function clasificarCliente(categoria: string): string {
+    if (categoria === "VIP") {
+        return "Cliente VIP (15% desc.)";
     }
-    return "Cliente General (Sin descuento)";
-}
-
-// 4. Calcular el total de la venta aplicando el descuento correspondiente
-function calcularTotalVenta(precioUnitario: number, cantidad: number, codigoCategoria: string): number {
-    const subtotal: number = precioUnitario * cantidad;
-    const codigoNormalizado: string = codigoCategoria.trim().toUpperCase();
-    let porcentajeDescuento: number = 0;
-
-    if (codigoNormalizado === "VIP") {
-        porcentajeDescuento = 0.15;
-    } else if (codigoNormalizado === "EST") {
-        porcentajeDescuento = 0.10;
+    if (categoria === "EST") {
+        return "Estudiante (10% desc.)";
     }
-
-    return subtotal - (subtotal * porcentajeDescuento);
+    return "Cliente General (0% desc.)";
 }
 
-// 5. Mostrar el resumen final (sin retorno)
-function mostrarResumenVenta(
-    nombreCliente: string,
-    tipoCliente: string,
-    cantidad: number,
-    precioUnitario: number,
-    totalPagar: number
-): void {
+// 4. Calcular el total de la venta
+function calcularTotal(precio: number, cantidad: number, categoria: string): number {
+    const subtotal: number = precio * cantidad;
+
+    if (categoria === "VIP") {
+        return subtotal * 0.85;
+    }
+    if (categoria === "EST") {
+        return subtotal * 0.90;
+    }
+    return subtotal;
+}
+
+// 5. Mostrar el resumen final
+function mostrarResumen(cliente: string, tipoCliente: string, cantidad: number, precio: number, total: number): void {
     console.log("\n--- RESUMEN DE LA VENTA ---");
-    console.log(`Cliente:         ${nombreCliente}`);
-    console.log(`Clasificación:   ${tipoCliente}`);
-    console.log(`Cantidad:        ${cantidad} unidad(es)`);
-    console.log(`Precio unitario: $${precioUnitario.toFixed(2)}`);
-    console.log(`Total a pagar:   $${totalPagar.toFixed(2)}`);
-    console.log("---------------------------");
+    console.log(`Cliente: ${cliente}`);
+    console.log(`Tipo: ${tipoCliente}`);
+    console.log(`Cantidad: ${cantidad}`);
+    console.log(`Precio unitario: $${precio.toFixed(2)}`);
+    console.log(`Total a pagar: $${total.toFixed(2)}`);
 }
 
-// --- Ejecución principal del programa ---
-mostrarEncabezadoSistema();
+// Ejecución del programa
+mostrarEncabezado();
 
-const clienteEntrada: string = "Valeria Castro";
-const categoriaEntrada: string = "EST";
-const precioEntrada: string = "25.50";
-const cantidadEntrada: number = 3;
+const cliente: string = "Valeria Castro";
+const categoria: string = "EST";
+const precioIngresado: string = "25.50";
+const cantidad: number = 3;
 
-const precioValido: number = validarYConvertirPrecio(precioEntrada);
+const precioValido: number = convertirPrecio(precioIngresado);
 
-if (precioValido > 0 && cantidadEntrada > 0) {
-    const tipoCliente: string = clasificarTipoCliente(categoriaEntrada);
-    const totalFinal: number = calcularTotalVenta(precioValido, cantidadEntrada, categoriaEntrada);
-    mostrarResumenVenta(clienteEntrada, tipoCliente, cantidadEntrada, precioValido, totalFinal);
+if (precioValido > 0 && cantidad > 0) {
+    const tipoCliente: string = clasificarCliente(categoria);
+    const totalPagar: number = calcularTotal(precioValido, cantidad, categoria);
+    mostrarResumen(cliente, tipoCliente, cantidad, precioValido, totalPagar);
 } else {
-    console.log("Error: El precio o la cantidad ingresada no son válidos.");
+    console.log("Error: precio o cantidad no válidos.");
 }
