@@ -1,12 +1,8 @@
 function mostrarInstrucciones(): void {
-    console.log("--- AVISO PREVIO AL REGISTRO DE DATOS ---");
-    console.log("1. Verifique que todos los campos obligatorios estén completos.");
-    console.log("2. Ingrese los valores numéricos sin símbolos especiales.");
-    console.log("3. Revise la información antes de confirmar el envío.");
-    console.log("-----------------------------------------\n");
+  console.log("--- AVISO IMPORTANTE ---");
+  console.log("Complete todos los campos antes de guardar el registro.");
+  console.log("------------------------");
 }
 
-// Llamada antes de cualquier otro contenido
 mostrarInstrucciones();
-
-console.log("Iniciando formulario de registro de datos...");
+console.log("Iniciando el sistema de registro de datos...");
