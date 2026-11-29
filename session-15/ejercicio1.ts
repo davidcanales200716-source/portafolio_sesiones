@@ -1,16 +1,13 @@
-// ejercicio1.ts
-
-// Parametro opcional: apellido?
-function saludarEstudiante(nombre: string, apellido?: string): string {
-    if (apellido) {
-        return `Hola, ${nombre} ${apellido}. Bienvenido/a a la plataforma.`;
-    }
-    return `Hola, ${nombre}. Bienvenido/a a la plataforma.`;
+function obtenerPrimerElemento<T>(elementos: T[]): T | undefined {
+  return elementos[0];
 }
 
-// Pruebas: con apellido y solo con nombre
-const saludo1: string = saludarEstudiante("Carlos", "Mejia");
-const saludo2: string = saludarEstudiante("Valeria");
+const usuariosEnEspera: string[] = ["Carlos", "María", "José"];
+const ticketsAsignados: number[] = [101, 102, 103];
 
-console.log(saludo1);
-console.log(saludo2);
+// TypeScript infiere string | undefined y number | undefined sin usar any ni conversiones forzadas.
+const primerUsuario = obtenerPrimerElemento(usuariosEnEspera);
+const primerTicket = obtenerPrimerElemento(ticketsAsignados);
+
+console.log("Primer usuario en espera:", primerUsuario);
+console.log("Primer ticket asignado:", primerTicket);

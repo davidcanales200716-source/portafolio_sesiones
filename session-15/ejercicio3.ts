@@ -1,16 +1,16 @@
-// ejercicio3.ts
-
-// Valor por defecto: Ingenieria en Desarrollo de Software
-function registrarEstudiante(
-    nombre: string,
-    carrera: string = "Ingenieria en Desarrollo de Software"
-): string {
-    return `Estudiante: ${nombre} | Carrera: ${carrera}`;
+function identidad<T>(valor: T): T {
+  return valor;
 }
 
-// Pruebas: carrera por defecto y otra carrera
-const registro1: string = registrarEstudiante("Andrea Lopez");
-const registro2: string = registrarEstudiante("Mateo Rivas", "Ingenieria Industrial");
+// Llamadas con tipo inferido
+const duiInferido = identidad("04567890-1");
+const carnetInferido = identidad(20260145);
+const solvenciaInferida = identidad(true);
 
-console.log(registro1);
-console.log(registro2);
+// Llamadas con tipo explícito
+const duiExplicito = identidad<string>("09876543-2");
+const carnetExplicito = identidad<number>(20260312);
+const solvenciaExplicita = identidad<boolean>(false);
+
+console.log("Inferidos:", duiInferido, carnetInferido, solvenciaInferida);
+console.log("Explícitos:", duiExplicito, carnetExplicito, solvenciaExplicita);
